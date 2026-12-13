@@ -40,11 +40,22 @@ def main() -> None:
     if item == "":
         print("exit")
     elif os.path.isdir(f"{config[configVars.wallDir]}/{item}"):
-        print(f"Pack (TO BE IMPLEMENTED): {item}")
+        setPack(item)
     else:
         setSingle(item)
 
     return#main
+
+def setPack(pack: str) -> None:
+    packPath: str = f"{config[configVars.wallDir]}/{pack}"
+
+    for i, wp in enumerate(os.listdir(packPath)):
+        setWP (
+            f"{packPath}/{wp}",
+            config[configVars.dpOrder][i]
+        )
+
+    return#setPack
 
 def setSingle(wp: str) -> None:
     wpPath: str = f"{config[configVars.wallDir]}/{wp}"
