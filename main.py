@@ -15,31 +15,7 @@ class ConfigVars:
 
 configVars: ConfigVars = ConfigVars()
 
-def main() -> None:
-    item: str = rofiSelect()
-    if item == "":
-        print("exit")
-    elif os.path.isdir(f"{getConfig()[configVars.wallDir]}/{item}"):
-        print(f"Pack (TO BE IMPLEMENTED): {item}")
-    else:
-        print(f"Single: {item}")
-
-    return#main
-
-def rofiSelect() -> str:
-    selected: str = subprocess.run (
-        [
-            "rofi",
-            "-dmenu"
-        ],
-        input = "\n".join(os.listdir(getConfig()[configVars.wallDir])),
-        capture_output=True,
-        text=True
-    ).stdout.strip()
-
-    return selected #rofiSelect
-
-def getConfig() -> dict[str, Any]:
+def initConfig() -> dict[str, Any]:
     if (
         not (os.path.exists(cfgDir:= f"/home/{getpass.getuser()}/.config/maxwall"))
         or not (os.path.isdir(cfgDir))
@@ -48,15 +24,53 @@ def getConfig() -> dict[str, Any]:
 
     if not (os.path.exists(cfg:= f"/home/{getpass.getuser()}/.config/maxwall/config.toml")):
         with open(cfg, "w") as f:
-            f.write(getTemplateConfig())
+            f.write (
+                f"{configVars.wallDir} = \"/home/{getpass.getuser()}/Walls\"\n"
+                f"{configVars.dpOrder} = []"
+            )
 
     with open(cfg, "rb") as f:
         return toml.load(f) #getConfig
 
-def getTemplateConfig() -> str:
-    return (
-        f"{configVars.wallDir} = \"/home/{getpass.getuser()}/Walls\"\n"
-        f"{configVars.dpOrder} = []"
-    ) #getTemplateConfig
+config: dict[str, Any] = initConfig()
+
+def main() -> None:
+    item: str = rofiSelect()
+
+    if item == "":
+        print("exit")
+    elif os.path.isdir(f"{config[configVars.wallDir]}/{item}"):
+        print(f"Pack (TO BE IMPLEMENTED): {item}")
+    else:
+        for dp in config[configVars.dpOrder]:
+            setWP(item, dp)
+
+    return#main
+
+def setWP(wp: str, dp: str) -> None:
+    setHyprpaper(f"{config[configVars.wallDir]}/{wp}", dp)
+    return#setWP
+
+def setHyprpaper(wpPath: str, dp: str) -> None:
+    subprocess.run ([
+        "hyprctl",
+        "hyprpaper",
+        "wallpaper",
+        f"{dp}, {wpPath}"
+    ])
+    return#setHyprpaper
+
+def rofiSelect() -> str:
+    selected: str = subprocess.run (
+        [
+            "rofi",
+            "-dmenu"
+        ],
+        input = "\n".join(os.listdir(config[configVars.wallDir])),
+        capture_output=True,
+        text=True
+    ).stdout.strip()
+
+    return selected #rofiSelect
 
 if __name__ == "__main__": main()
