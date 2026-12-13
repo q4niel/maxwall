@@ -2,12 +2,42 @@
 
 import os
 import getpass
+import subprocess
 import tomllib as toml
 from typing import Any
+from dataclasses import dataclass
+
+@dataclass
+class ConfigVars:
+    wallDir: str = "wallpaper_directory"
+    dpOrder: str = "display_order"
+#class ConfigVars
+
+configVars: ConfigVars = ConfigVars()
 
 def main() -> None:
-    print(getConfig())
+    item: str = rofiSelect()
+    if item == "":
+        print("exit")
+    elif os.path.isdir(f"{getConfig()[configVars.wallDir]}/{item}"):
+        print(f"Pack (TO BE IMPLEMENTED): {item}")
+    else:
+        print(f"Single: {item}")
+
     return#main
+
+def rofiSelect() -> str:
+    selected: str = subprocess.run (
+        [
+            "rofi",
+            "-dmenu"
+        ],
+        input = "\n".join(os.listdir(getConfig()[configVars.wallDir])),
+        capture_output=True,
+        text=True
+    ).stdout.strip()
+
+    return selected #rofiSelect
 
 def getConfig() -> dict[str, Any]:
     if (
@@ -25,8 +55,8 @@ def getConfig() -> dict[str, Any]:
 
 def getTemplateConfig() -> str:
     return (
-        f"wallpaper_directory = \"/home/{getpass.getuser()}/Walls\"\n"
-        "monitor_order = []"
+        f"{configVars.wallDir} = \"/home/{getpass.getuser()}/Walls\"\n"
+        f"{configVars.dpOrder} = []"
     ) #getTemplateConfig
 
 if __name__ == "__main__": main()
