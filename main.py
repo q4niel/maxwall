@@ -10,7 +10,7 @@ from dataclasses import dataclass
 @dataclass
 class ConfigVars:
     wallDir: str = "wallpaper_directory"
-    dpOrder: str = "display_order"
+    activeDPs: str = "active_displays"
 #class ConfigVars
 
 configVars: ConfigVars = ConfigVars()
@@ -26,7 +26,7 @@ def initConfig() -> dict[str, Any]:
         with open(cfg, "w") as f:
             f.write (
                 f"{configVars.wallDir} = \"/home/{getpass.getuser()}/Walls\"\n"
-                f"{configVars.dpOrder} = []"
+                f"{configVars.activeDPs} = []"
             )
 
     with open(cfg, "rb") as f:
@@ -52,7 +52,7 @@ def setPack(pack: str) -> None:
     for i, wp in enumerate(os.listdir(packPath)):
         setWP (
             f"{packPath}/{wp}",
-            config[configVars.dpOrder][i]
+            config[configVars.activeDPs][i]
         )
 
     return#setPack
@@ -60,7 +60,7 @@ def setPack(pack: str) -> None:
 def setSingle(wp: str) -> None:
     wpPath: str = f"{config[configVars.wallDir]}/{wp}"
 
-    for dp in config[configVars.dpOrder]:
+    for dp in config[configVars.activeDPs]:
         setWP(wpPath, dp)
 
     return#setSingle
