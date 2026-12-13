@@ -13,8 +13,6 @@ class ConfigVars:
     activeDPs: str = "active_displays"
 #class ConfigVars
 
-configVars: ConfigVars = ConfigVars()
-
 def initConfig() -> dict[str, Any]:
     if (
         not (os.path.exists(cfgDir:= f"/home/{getpass.getuser()}/.config/maxwall"))
@@ -30,51 +28,50 @@ def initConfig() -> dict[str, Any]:
             )
 
     with open(cfg, "rb") as f:
-        return toml.load(f) #getConfig
+        return toml.load(f) #initConfig
 
+configVars: ConfigVars = ConfigVars()
 config: dict[str, Any] = initConfig()
 
 def main() -> None:
     item: str = rofiSelect()
-
-    if item == "":
-        print("exit")
-    elif os.path.isdir(f"{config[configVars.wallDir]}/{item}"):
-        setPack(item)
-    else:
-        setSingle(item)
-
+    if item != "":
+        set(item)
     return#main
 
-def setPack(pack: str) -> None:
-    packPath: str = f"{config[configVars.wallDir]}/{pack}"
+def set(item: str) -> None:
+    if os.path.isdir(abs:= f"{config[configVars.wallDir]}/{item}"):
+        setPack(abs)
+    else:
+        setSingleWPOnAll(abs)
 
-    for i, wp in enumerate(os.listdir(packPath)):
+    return#set
+
+def setPack(pack: str) -> None:
+    for i, wp in enumerate(os.listdir(pack)):
         setWP (
-            f"{packPath}/{wp}",
+            f"{pack}/{wp}",
             config[configVars.activeDPs][i]
         )
 
     return#setPack
 
-def setSingle(wp: str) -> None:
-    wpPath: str = f"{config[configVars.wallDir]}/{wp}"
-
+def setSingleWPOnAll(wp: str) -> None:
     for dp in config[configVars.activeDPs]:
-        setWP(wpPath, dp)
+        setWP(wp, dp)
 
     return#setSingle
 
-def setWP(wpPath: str, dp: str) -> None:
-    setHyprpaper(wpPath, dp)
+def setWP(wp: str, dp: str) -> None:
+    setHyprpaper(wp, dp)
     return#setWP
 
-def setHyprpaper(wpPath: str, dp: str) -> None:
+def setHyprpaper(wp: str, dp: str) -> None:
     subprocess.run ([
         "hyprctl",
         "hyprpaper",
         "wallpaper",
-        f"{dp}, {wpPath}"
+        f"{dp}, {wp}"
     ])
     return#setHyprpaper
 
