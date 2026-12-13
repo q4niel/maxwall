@@ -42,13 +42,20 @@ def main() -> None:
     elif os.path.isdir(f"{config[configVars.wallDir]}/{item}"):
         print(f"Pack (TO BE IMPLEMENTED): {item}")
     else:
-        for dp in config[configVars.dpOrder]:
-            setWP(item, dp)
+        setSingle(item)
 
     return#main
 
-def setWP(wp: str, dp: str) -> None:
-    setHyprpaper(f"{config[configVars.wallDir]}/{wp}", dp)
+def setSingle(wp: str) -> None:
+    wpPath: str = f"{config[configVars.wallDir]}/{wp}"
+
+    for dp in config[configVars.dpOrder]:
+        setWP(wpPath, dp)
+
+    return#setSingle
+
+def setWP(wpPath: str, dp: str) -> None:
+    setHyprpaper(wpPath, dp)
     return#setWP
 
 def setHyprpaper(wpPath: str, dp: str) -> None:
