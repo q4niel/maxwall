@@ -6,6 +6,6 @@
 
 !.gitignore
 !LICENSE
-!maxwall.py
+!main.py
 !PKGBUILD
 !readme.md

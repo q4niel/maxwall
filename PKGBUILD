@@ -14,6 +14,6 @@ sha256sums=("SKIP")
 
 package() {
 	cd "$pkgname"
-	install -Dm755 ./maxwall.py "$pkgdir/usr/bin/maxwall"
+	install -Dm755 ./main.py "$pkgdir/usr/bin/maxwall"
 	install -Dm644 ./readme.md "$pkgdir/usr/share/doc/$pkgname"
 }
