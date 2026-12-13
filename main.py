@@ -76,16 +76,47 @@ def setHyprpaper(wp: str, dp: str) -> None:
     return#setHyprpaper
 
 def rofiSelect() -> str:
+    validItems: str = ""
+
+    for item in os.listdir(config[configVars.wallDir]):
+        if isPack(item) or isWP(item):
+            validItems += f"{item}\n"
+
     selected: str = subprocess.run (
         [
             "rofi",
             "-dmenu"
         ],
-        input = "\n".join(os.listdir(config[configVars.wallDir])),
+        input = validItems,
         capture_output=True,
         text=True
     ).stdout.strip()
 
     return selected #rofiSelect
+
+def isPack(pack: str) -> bool:
+    if not os.path.isdir(abs:= f"{config[configVars.wallDir]}/{pack}"):
+        return False
+
+    for item in os.listdir(abs):
+        if not isWP(f"{pack}/{item}"):
+            return False
+
+    return True #isPack
+
+def isWP(wp: str) -> bool:
+    if not os.path.isfile(abs:= f"{config[configVars.wallDir]}/{wp}"):
+        return False
+
+    if (
+        not abs.endswith(".jpg") and
+        not abs.endswith(".jpeg") and
+        not abs.endswith(".png") and
+        not abs.endswith(".webp") and
+        not abs.endswith(".JPG") and
+        not abs.endswith(".PNG")
+    ): return False
+
+    return True #isWP
 
 if __name__ == "__main__": main()
