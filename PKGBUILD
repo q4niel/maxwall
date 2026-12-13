@@ -9,7 +9,7 @@ license=("All Rights Reserved")
 depends=("python>=3.0.0" "rofi>=2.0.0")
 makedepends=("git")
 optdepends=("hyprpaper: Simple Wallpaper Functionality")
-source=(maxwall::git://github.com/q4niel/maxwall.git)
+source=(maxwall::git+https://github.com/q4niel/maxwall.git)
 sha256sums=("SKIP")
 
 package() {
