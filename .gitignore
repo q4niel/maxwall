@@ -4,6 +4,9 @@
 !.github/workflows/
 !.github/workflows/gitlab_mirror.yml
 
+!src/
+!src/**/*
+
 !.gitignore
 !LICENSE
 !readme.md
