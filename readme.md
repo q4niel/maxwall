@@ -23,13 +23,14 @@
 
 # Configuring
 Config file located at ***~/.config/maxwall/config.toml***
+<br>
 **Will be auto generated if none exists**
 ```toml
 # Where maxwall looks for wallpapers
 wallpaper_directory = "/home/user/Wallpapers"
 
 # Displays maxwall should manage wallpapers for,
-# ordering matters for Wallpaper 'Packs'
+# ordering matters for wallpaper 'Packs'
 active_displays = ["DP-1", "DP-2", "DP-3"]
 ```
 
