@@ -39,10 +39,14 @@ wallpaper_daemon = "hyprpaper"
 # or
 wallpaper_daemon = "awww"
 
-# Where maxwall looks for wallpapers
+# If Maxwall shall start your wallpaper daemon on --init
+# Default is 'false'
+start_daemon_on_init = true
+
+# Where Maxwall looks for wallpapers
 wallpaper_directory = "/home/user/Wallpapers"
 
-# Displays maxwall should manage wallpapers for,
+# Displays Maxwall should manage wallpapers for,
 # ordering matters for wallpaper 'Packs'
 active_displays = ["DP-1", "DP-2", "DP-3"]
 ```
@@ -62,13 +66,24 @@ Expected structure for ***wallpaper_directory*** is the following
 
 # Usage
 ### In Terminal
-***duhh***
 ```sh
+# Initialize Maxwall, setting wallpapers after reboot
+maxwall --init
+
+# Open wallpaper selector
 maxwall
 ```
+### Auto Initialize Maxwall
+[Hyprland](https://wiki.hypr.land/configuring/core/autostart) Example
+```lua
+-- Initialize Maxwall, setting wallpapers after reboot
+hl.exec_cmd("maxwall --init")
+```
+
 ### Bind Keyboard Shortcut
 [Hyprland](https://wiki.hypr.land/configuring/core/binds/globals) Example
 ```lua
+-- Open wallpaper selector
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("maxwall"))
 ```
 

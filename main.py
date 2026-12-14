@@ -2,6 +2,7 @@
 #ruff: noqa: EXE001, I001, SIM103, PLR1711, PLW1510
 
 import os
+import sys
 import getpass
 import subprocess
 import tomllib as toml
@@ -11,6 +12,7 @@ from dataclasses import dataclass
 @dataclass
 class ConfigVars:
     daemon: str = "wallpaper_daemon"
+    daemonInit: str = "start_daemon_on_init"
     wallDir: str = "wallpaper_directory"
     activeDPs: str = "active_displays"
 #class ConfigVars
@@ -26,6 +28,7 @@ def initConfig() -> dict[str, Any]:
         with open(cfg, "w") as f:
             f.write (
                 f"{configVars.daemon} = \"\"\n"
+                f"{configVars.daemonInit} = false\n"
                 f"{configVars.wallDir} = \"/home/{getpass.getuser()}/Wallpapers\"\n"
                 f"{configVars.activeDPs} = []"
             )
@@ -33,11 +36,32 @@ def initConfig() -> dict[str, Any]:
     with open(cfg, "rb") as f:
         return toml.load(f) #initConfig
 
+initArg: str = "--init"
 configVars: ConfigVars = ConfigVars()
 config: dict[str, Any] = initConfig()
 
 def main() -> None:
-    if (d:= config[configVars.daemon]) != "hyprpaper" and d != "awww":
+    if (daemon:= config[configVars.daemon]) != "hyprpaper" and daemon != "awww":
+        return
+
+    for arg in sys.argv:
+        if arg != initArg: continue
+
+        if config[configVars.daemonInit]:
+            subprocess.run ([
+                "killall",
+                "hyprpaper",
+                "awww-daemon"
+            ])
+
+            subprocess.Popen (
+                [daemon + "-daemon" if daemon == "awww" else daemon],
+                stdin = subprocess.DEVNULL,
+                stdout = subprocess.DEVNULL,
+                stderr = subprocess.DEVNULL,
+                start_new_session = True
+            )
+
         return
 
     item: str = rofiSelect()
