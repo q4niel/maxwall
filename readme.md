@@ -5,6 +5,59 @@
 
 </div>
 
+# Features
+ - Select wallpapers via rofi
+ - Apply single wallpaper to multiple displays
+ - Apply separate wallpapers to specific displays
+
+ # Dependencies
+  - [Python](https://www.python.org)
+  - [rofi](https://github.com/davatorium/rofi.git)
+  - [Hyprland](https://hypr.land)
+  - [hyprpaper](https://github.com/hyprwm/hyprpaper.git)
+
+# Installation
+```sh
+# Insert Install Example Here
+```
+
+# Configuring
+Config file located at ***~/.config/maxwall/config.toml***
+**Will be auto generated if none exists**
+```toml
+# Where maxwall looks for wallpapers
+wallpaper_directory = "/home/user/Wallpapers"
+
+# Displays maxwall should manage wallpapers for,
+# ordering matters for Wallpaper 'Packs'
+active_displays = ["DP-1", "DP-2", "DP-3"]
+```
+
+Expected structure for ***wallpaper_directory*** is the following
+```sh
+/home/user/Wallpapers/
+  funny_wallpaper.png
+  glowmouse.webp
+  wallpaper_pack/
+    some_name.png
+    john_pork.jpg
+  waifu.PNG
+```
+- Single image files will be applied to all ***active_displays***
+- A directory containing multiple images is considered a ***Pack***, and will be applied in order to your ***active_displays*** order
+
+# Usage
+### In Terminal
+***duhh***
+```sh
+maxwall
+```
+### Bind Keyboard Shortcut
+[Hyprland](https://wiki.hypr.land/configuring/core/binds/globals) Example
+```lua
+-- Insert Hyprland Example Here
+```
+
 # Remotes
  - Main: [GitHub](https://github.com/q4niel/maxwall.git)
  - Mirror: [GitLab](https://gitlab.com/q4niel/maxwall.git)
