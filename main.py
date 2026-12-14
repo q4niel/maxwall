@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 @dataclass
 class ConfigVars:
+    daemon: str = "wallpaper_daemon"
     wallDir: str = "wallpaper_directory"
     activeDPs: str = "active_displays"
 #class ConfigVars
@@ -24,7 +25,8 @@ def initConfig() -> dict[str, Any]:
     if not (os.path.exists(cfg:= f"/home/{getpass.getuser()}/.config/maxwall/config.toml")):
         with open(cfg, "w") as f:
             f.write (
-                f"{configVars.wallDir} = \"/home/{getpass.getuser()}/Walls\"\n"
+                f"{configVars.daemon} = \"\"\n"
+                f"{configVars.wallDir} = \"/home/{getpass.getuser()}/Wallpapers\"\n"
                 f"{configVars.activeDPs} = []"
             )
 
@@ -35,6 +37,9 @@ configVars: ConfigVars = ConfigVars()
 config: dict[str, Any] = initConfig()
 
 def main() -> None:
+    if (d:= config[configVars.daemon]) != "hyprpaper" and d != "awww":
+        return
+
     item: str = rofiSelect()
     if item != "":
         set(item)
