@@ -14,7 +14,7 @@
   - [Python](https://www.python.org)
   - [rofi](https://github.com/davatorium/rofi.git)
   - [Hyprland](https://hypr.land)
-  - [hyprpaper](https://github.com/hyprwm/hyprpaper.git)
+  - [hyprpaper](https://github.com/hyprwm/hyprpaper.git) ***or*** [awww](https://codeberg.org/LGFae/awww.git)
 
 # Installation
 ```sh
@@ -34,6 +34,11 @@ Config file located at ***~/.config/maxwall/config.toml***
 <br>
 **Will be auto generated if none exists**
 ```toml
+# Which Wallpaper Daemon to use
+wallpaper_daemon = "hyprpaper"
+# or
+wallpaper_daemon = "awww"
+
 # Where maxwall looks for wallpapers
 wallpaper_directory = "/home/user/Wallpapers"
 
