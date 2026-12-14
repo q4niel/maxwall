@@ -18,7 +18,15 @@
 
 # Installation
 ```sh
-# Insert Install Example Here
+git clone https://github.com/q4niel/maxwall.git
+cd maxwall
+makepkg -si
+cd ..
+sudo rm -r maxwall
+```
+***one-liner***
+```sh
+git clone https://github.com/q4niel/maxwall.git && cd maxwall && makepkg -si && cd .. && sudo rm -r maxwall
 ```
 
 # Configuring
