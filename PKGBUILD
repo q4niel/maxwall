@@ -8,7 +8,7 @@ url="https://github.com/q4niel/maxwall.git"
 license=("All Rights Reserved")
 depends=("python>=3.0.0" "rofi>=2.0.0")
 makedepends=("git")
-optdepends= (
+optdepends=(
     "hyprpaper: Simple Wallpaper Functionality"
     "awww: Wallpaper Transition Functionality"
 )
