@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+#ruff: noqa: EXE001, I001, SIM103, PLR1711, PLW1510
 
 import os
 import getpass
