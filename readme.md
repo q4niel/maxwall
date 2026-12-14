@@ -64,7 +64,7 @@ maxwall
 ### Bind Keyboard Shortcut
 [Hyprland](https://wiki.hypr.land/configuring/core/binds/globals) Example
 ```lua
--- Insert Hyprland Example Here
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("maxwall"))
 ```
 
 # Remotes
