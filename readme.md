@@ -1,7 +1,7 @@
 <div align="center">
 
 # Maxwall
-**Wallpaper changer, recommended by Max**
+**Wallpaper switcher, recommended by Max**
 
 </div>
 
