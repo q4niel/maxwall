@@ -69,7 +69,11 @@ def setSingleWPOnAll(wp: str) -> None:
     return#setSingle
 
 def setWP(wp: str, dp: str) -> None:
-    setHyprpaper(wp, dp)
+    if (config[configVars.daemon] == "hyprpaper"):
+        setHyprpaper(wp, dp)
+    else:
+        setAWWW(wp, dp)
+
     return#setWP
 
 def setHyprpaper(wp: str, dp: str) -> None:
@@ -80,6 +84,16 @@ def setHyprpaper(wp: str, dp: str) -> None:
         f"{dp}, {wp}"
     ])
     return#setHyprpaper
+
+def setAWWW(wp: str, dp: str) -> None:
+    subprocess.run ([
+        "awww",
+        "img",
+        wp,
+        "-o",
+        dp
+    ])
+    return#setAWWW
 
 def rofiSelect() -> str:
     validItems: str = ""
