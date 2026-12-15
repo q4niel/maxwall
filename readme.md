@@ -17,17 +17,15 @@
   - [hyprpaper](https://github.com/hyprwm/hyprpaper.git) ***or*** [awww](https://codeberg.org/LGFae/awww.git)
 
 # Installation
-```sh
-git clone https://github.com/q4niel/maxwall.git
-cd maxwall
-makepkg -si
-cd ..
-sudo rm -r maxwall
-```
-***one-liner***
-```sh
-git clone https://github.com/q4niel/maxwall.git && cd maxwall && makepkg -si && cd .. && sudo rm -r maxwall
-```
+  - Available in [q4niels-Arch-Repo](https://github.com/q4niel/q4niels-Arch-Repo.git)
+  - Manual
+    ```sh
+    git clone https://github.com/q4niel/maxwall.git
+    cd maxwall
+    makepkg -si
+    cd ..
+    sudo rm -r maxwall
+    ```
 
 # Configuring
 Config file located at ***~/.config/maxwall/config.toml***

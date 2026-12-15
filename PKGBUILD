@@ -1,6 +1,6 @@
 # Maintainer: Daniel Osberg <git.unrigged621@passmail.com>
 pkgname="maxwall"
-pkgver=25.12.14.0
+pkgver=25.12.15.0
 pkgrel=1
 pkgdesc="Wallpaper changer, recommended by Max"
 arch=("x86_64")
