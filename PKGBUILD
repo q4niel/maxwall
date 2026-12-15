@@ -1,8 +1,8 @@
 # Maintainer: Daniel Osberg <git.unrigged621@passmail.com>
 pkgname="maxwall"
 pkgver=25.12.15.0
-pkgrel=1
-pkgdesc="Wallpaper changer, recommended by Max"
+pkgrel=2
+pkgdesc="Wallpaper switcher, recommended by Max"
 arch=("x86_64")
 url="https://github.com/q4niel/maxwall.git"
 license=("All Rights Reserved")
